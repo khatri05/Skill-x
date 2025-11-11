@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skill-X - Professional Job Portal</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- The single stylesheet for the entire application -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="index-page">
+    <nav>
+      <div class="nav-container">
+        <a href="#" class="logo"
+          ><img
+            src="https://placehold.co/50x50/e53935/FFFFFF?text=SX&font=roboto"
+            alt="logo"
+            width="50px "
+            height="50px"
+            style="border-radius: 50%"
+          />
+          Skill-X
+        </a>
+        <div class="nav-links">
+          <!-- Triggers for login/register modals -->
+          <a onclick="openLoginModal()">Sign In</a>
+          <a class="btn btn-outline" onclick="openRegisterModal()">Join Now</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Your Gateway to Career Opportunities</h1>
+        <p>
+          Connect with top employers and talented professionals. Discover
+          exciting job opportunities tailored to your skills and find the perfect
+          fit for your career.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" onclick="openRegisterModal()"
+            >Get Started</a
+          >
+          <a
+            class="btn btn-outline"
+            style="background-color: white; color: var(--primary-color)"
+            onclick="openLoginModal()"
+            >Sign In</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <h2 class="section-title">Why Choose Skill-X?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <i class="fas fa-search"></i>
+          <h3>Smart Job Search</h3>
+          <p>
+            Find the perfect job with our intelligent search and matching
+            algorithms tailored to your skills and preferences.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-users"></i>
+          <h3>Professional Network</h3>
+          <p>
+            Build meaningful connections with industry professionals,
+            recruiters, and potential employers.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-briefcase"></i>
+          <h3>Career Growth</h3>
+          <p>
+            Access exclusive opportunities, career resources, and insights to
+            accelerate your professional growth.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-building"></i>
+          <h3>Top Companies</h3>
+          <p>
+            Connect directly with leading companies and startups looking for
+            talented professionals like you.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-chart-line"></i>
+          <h3>Track Applications</h3>
+          <p>
+            Monitor your job applications, interview schedules, and career
+            progress all in one place.
+          </p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-shield-alt"></i>
+          <h3>Verified & Secure</h3>
+          <p>
+            Your data is protected. We verify companies to ensure a safe and
+            professional environment.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue your journey</p>
+          <span class="close" onclick="closeLoginModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="error-message" id="loginError"></div>
+          <form id="loginForm" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label for="loginEmail">Email</label>
+              <input
+                type="email"
+                id="loginEmail"
+                required
+                placeholder="Enter your email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input
+                type="password"
+                id="loginPassword"
+                required
+                placeholder="Enter your password"
+              />
+              <i
+                class="fas fa-eye password-toggle"
+                onclick="togglePassword('loginPassword', this)"
+              ></i>
+            </div>
+            <button type="submit" class="submit-btn">Sign In</button>
+          </form>
+          <!-- Loading spinner -->
+          <div class="loading" id="loginLoading">
+            <div class="spinner"></div>
+            <p>Signing in...</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <p>New to Skill-X? <a onclick="switchToRegister()">Join now</a></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div id="registerModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Join Skill-X</h2>
+          <p>Create your professional account</p>
+          <span class="close" onclick="closeRegisterModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="error-message" id="registerError"></div>
+          <div class="success-message" id="registerSuccess"></div>
+
+          <!-- Step 1: Role Selection -->
+          <div id="roleSelection">
+            <h3
+              style="text-align: center; margin-bottom: 20px; font-size: 18px"
+            >
+              I am a...
+            </h3>
+            <div class="role-grid">
+              <div class="role-card" onclick="selectRole('jobseeker')">
+                <i class="fas fa-user-tie"></i>
+                <h4>Job Seeker</h4>
+                <p>Looking for opportunities</p>
+              </div>
+              <div class="role-card" onclick="selectRole('recruiter')">
+                <i class="fas fa-building"></i>
+                <h4>Recruiter</h4>
+                <p>Hiring talented professionals</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Job Seeker Form -->
+          <form
+            id="jobseekerForm"
+            style="display: none"
+            onsubmit="handleJobseekerRegister(event)"
+          >
+            <div class="form-group">
+              <label for="jsFullName">Full Name *</label>
+              <input
+                type="text"
+                id="jsFullName"
+                required
+                placeholder="Enter your full name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="jsEmail">Email *</label>
+              <input
+                type="email"
+                id="jsEmail"
+                required
+                placeholder="Enter your email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="jsPhone">Phone Number *</label>
+              <input
+                type="tel"
+                id="jsPhone"
+                required
+                placeholder="Enter your phone number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="jsPassword">Password *</label>
+              <input
+                type="password"
+                id="jsPassword"
+                required
+                minlength="6"
+                placeholder="Create a password (min 6 characters)"
+              />
+              <i
+                class="fas fa-eye password-toggle"
+                onclick="togglePassword('jsPassword', this)"
+              ></i>
+            </div>
+            <div class="form-group">
+              <label for="jsTitle">Professional Title</label>
+              <input
+                type="text"
+                id="jsTitle"
+                placeholder="e.g., Software Engineer"
+              />
+            </div>
+            <div class="form-group">
+              <label for="jsLocation">Location</label>
+              <input type="text" id="jsLocation" placeholder="City, Country" />
+            </div>
+            <button type="submit" class="submit-btn">Create Account</button>
+            <button
+              type="button"
+              class="btn btn-outline"
+              style="width: 100%; margin-top: 10px"
+              onclick="backToRoleSelection()"
+            >
+              Back
+            </button>
+          </form>
+
+          <!-- Step 2: Recruiter Form -->
+          <form
+            id="recruiterForm"
+            style="display: none"
+            onsubmit="handleRecruiterRegister(event)"
+          >
+            <div class="form-group">
+              <label for="recCompanyName">Company Name *</label>
+              <input
+                type="text"
+                id="recCompanyName"
+                required
+                placeholder="Enter company name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="recEmail">Company Email *</label>
+              <input
+                type="email"
+                id="recEmail"
+                required
+                placeholder="Enter company email"
+              />
+            </div>
+            <div class="form-group">
+              <label for="recPhone">Phone Number *</label>
+              <input
+                type="tel"
+                id="recPhone"
+                required
+                placeholder="Enter phone number"
+              />
+            </div>
+            <div class="form-group">
+              <label for="recPassword">Password *</label>
+              <input
+                type="password"
+                id="recPassword"
+                required
+                minlength="6"
+                placeholder="Create a password (min 6 characters)"
+              />
+              <i
+                class="fas fa-eye password-toggle"
+                onclick="togglePassword('recPassword', this)"
+              ></i>
+            </div>
+            <div class="form-group">
+              <label for="recGST">GST Number</label>
+              <input type="text" id="recGST" placeholder="Enter GST number" />
+            </div>
+            <div class="form-group">
+              <label for="recIndustry">Industry</label>
+              <input
+                type="text"
+                id="recIndustry"
+                placeholder="e.g., Information Technology"
+              />
+            </div>
+            <div class="form-group">
+              <label for="recLocation">Location</label>
+              <input type="text" id="recLocation" placeholder="City, Country" />
+            </div>
+            <button type="submit" class="submit-btn">
+              Create Company Account
+            </button>
+            <button
+              type="button"
+              class="btn btn-outline"
+              style="width: 100%; margin-top: 10px"
+              onclick="backToRoleSelection()"
+            >
+              Back
+            </button>
+          </form>
+
+          <!-- Loading spinner -->
+          <div class="loading" id="registerLoading">
+            <div class="spinner"></div>
+            <p>Creating your account...</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <p>
+            Already have an account? <a onclick="switchToLogin()">Sign in</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About Skill-X</h3>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>For Job Seekers</h3>
+          <ul>
+            <li><a href="#">Browse Jobs</a></li>
+            <li><a href="#">Career Advice</a></li>
+            <li><a href="#">Resume Builder</a></li>
+            <li><a href="#">Interview Tips</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>For Employers</h3>
+          <ul>
+            <li><a href="#">Post a Job</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Recruitment Solutions</a></li>
+            <li><a href="#">Employer Resources</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Skill-X. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+  </body>
+</html>

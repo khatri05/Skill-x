@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recruiter Dashboard - Skill-X</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- The single stylesheet for the entire application -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body class="recruiter-page">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <img
+            src="https://placehold.co/50x50/e53935/FFFFFF?text=SX&font=roboto"
+            alt="Logo Image"
+            width="50px"
+            height="50px"
+            style="border-radius: 50%"
+          />
+          <span>Skill-X</span>
+        </div>
+      </div>
+      <div class="sidebar-menu">
+        <div class="menu-item active" onclick="showSection('company-profile')">
+          <i class="fas fa-building"></i>
+          <span>Company Profile</span>
+        </div>
+        <div class="menu-item" onclick="showSection('my-jobs')">
+          <i class="fas fa-briefcase"></i>
+          <span>My Job Posts</span>
+        </div>
+        <div class="menu-item" onclick="showSection('applications')">
+          <i class="fas fa-file-alt"></i>
+          <span>Applications</span>
+        </div>
+        <div class="menu-item" onclick="showSection('messages')">
+          <i class="fas fa-envelope"></i>
+          <span>Messages</span>
+        </div>
+        <div class="menu-item" onclick="showSection('connections')">
+          <i class="fas fa-users"></i>
+          <span>Connections</span>
+          <!-- Notification dot for connection requests -->
+          <span class="notification-dot" id="connections-nav-dot"></span>
+        </div>
+        <div class="menu-item" onclick="logout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <!-- Top Navigation Bar -->
+      <div class="top-nav">
+        <!-- Company Verification Status -->
+        <div class="verification-badge" id="verificationBadge">
+          <i class="fas fa-clock"></i>
+          <span>Verification Pending</span>
+        </div>
+        <div class="top-nav-right">
+          <!-- Notification Bell and Dropdown -->
+          <div class="notification-icon" onclick="toggleNotifications()">
+            <i class="fas fa-bell"></i>
+            <span class="notification-dot" id="notification-bell-dot"></span>
+            <div
+              class="notification-dropdown"
+              id="notificationDropdown"
+              onclick="event.stopPropagation()"
+            >
+              <div class="notification-dropdown-header">Notifications</div>
+              <div id="notificationList">
+                <div class="empty-state" style="padding: 20px">
+                  <i class="fas fa-bell-slash"></i>
+                  <p>No new notifications</p>
+                </div>
+              </div>
+              <div
+                class="notification-dropdown-footer"
+                onclick="clearAllNotifications()"
+              >
+                Clear All
+              </div>
+            </div>
+          </div>
+          <!-- Company Profile Avatar -->
+          <div class="user-profile">
+            <div class="company-logo-small" id="companyLogoSmall">
+              <!-- Initial or image will be loaded here -->
+            </div>
+            <div class="user-info">
+              <h4 id="companyName">Loading...</h4>
+              <p>Recruiter</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Section: Company Profile -->
+      <div class="content-section active" id="company-profile">
+        <div class="section-header">
+          <h1>Company Profile</h1>
+          <p>Manage your company information and details</p>
+        </div>
+
+        <!-- Dashboard Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="totalJobs">0</h3>
+              <p>Active Job Posts</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="totalApplications">0</h3>
+              <p>Total Applications</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-user-check"></i>
+            </div>
+            <div class="stat-info">
+              <h3 id="totalConnections">0</h3>
+              <p>Connections</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Edit Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2>Company Information</h2>
+            <div>
+              <button
+                class="btn btn-primary"
+                id="editProfileBtn"
+                style="border-radius: 50%; width: 44px; height: 44px; padding: 0"
+                title="Edit Profile"
+              >
+                <i class="fas fa-pencil-alt"></i>
+              </button>
+              <button
+                class="btn btn-success"
+                id="saveProfileBtn"
+                style="display: none"
+              >
+                <i class="fas fa-save"></i> Save Changes
+              </button>
+            </div>
+          </div>
+
+          <!-- Profile Header (Insta-style) -->
+          <div class="profile-header">
+            <div class="company-logo-container">
+              <div
+                class="company-logo-placeholder"
+                id="companyLogoLarge"
+              >
+                C
+              </div>
+            </div>
+            <div class="profile-info">
+              <div class="profile-info-header">
+                <h2 id="profileName">Loading...</h2>
+              </div>
+              <div class="profile-stats">
+                <div class="profile-stats-item">
+                  <strong id="companyConnectionsCount">0</strong> Connections
+                </div>
+                <div class="profile-stats-item">
+                  <strong id="companyJobsCount">0</strong> Active Jobs
+                </div>
+              </div>
+              <div class="profile-bio">
+                <p class="profile-title" id="profileIndustry">Industry</p>
+                <p id="profileDescription">
+                  Company description... (Edit profile to add)
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Profile Edit Form -->
+          <form id="companyProfileForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Company Name *</label>
+                <input type="text" id="companyNameInput" required readonly />
+              </div>
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" id="companyEmail" readonly />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="companyPhone" readonly />
+              </div>
+              <div class="form-group">
+                <label>Website</label>
+                <input
+                  type="url"
+                  id="companyWebsite"
+                  placeholder="https://example.com"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Location</label>
+                <input
+                  type="text"
+                  id="companyLocation"
+                  placeholder="City, Country"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label>Company Logo URL</label>
+                <input
+                  type="url"
+                  id="profilePictureUrl"
+                  placeholder="https://example.com/logo.png"
+                  readonly
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Industry</label>
+                <input
+                  type="text"
+                  id="companyIndustry"
+                  placeholder="e.g., Information Technology"
+                  readonly
+                />
+              </div>
+              <div class="form-group">
+                <label>GST Number</label>
+                <input type="text" id="companyGST" readonly />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Company Size</label>
+              <select id="companySize" disabled>
+                <option value="">Select Size</option>
+                <option value="1-10">1-10 employees</option>
+                <option value="11-50">11-50 employees</option>
+                <option value="51-200">51-200 employees</option>
+                <option value="201-500">201-500 employees</option>
+                <option value="501-1000">501-1000 employees</option>
+                <option value="1000+">1000+ employees</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Company Description</label>
+              <textarea
+                id="companyDescription"
+                placeholder="Tell us about your company..."
+                readonly
+              ></textarea>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Content Section: My Job Posts -->
+      <div class="content-section" id="my-jobs">
+        <div class="section-header">
+          <h1>My Job Posts</h1>
+          <p>Manage all your job postings</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Job Listings</h2>
+            <button class="btn btn-primary" onclick="openPostJobModal()">
+              <i class="fas fa-plus"></i> Post New Job
+            </button>
+          </div>
+          <div class="jobs-list" id="jobsList">
+            <div class="loading">
+              <div class="spinner"></div>
+              <p>Loading jobs...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Section: Applications -->
+      <div class="content-section" id="applications">
+        <div class="section-header">
+          <h1>Applications Received</h1>
+          <p>Review and manage job applications</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>All Applications</h2>
+            <div class="filter-group">
+              <label>Filter by Job</label>
+              <select
+                id="jobApplicationFilter"
+                onchange="loadRecruiterApplications()"
+              >
+                <option value="">All Jobs</option>
+              </select>
+            </div>
+          </div>
+          <div id="applicationsContainer">
+            <div class="loading">
+              <div class="spinner"></div>
+              <p>Loading applications...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Section: Messages -->
+      <div class="content-section" id="messages">
+        <div class="section-header">
+          <h1>Messages</h1>
+          <p>Communicate with candidates and connections</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>Inbox</h2>
+            <button class="btn btn-primary" onclick="openComposeMessage()">
+              <i class="fas fa-plus"></i> New Message
+            </button>
+          </div>
+          <div class="message-list" id="messageList">
+            <div class="loading">
+              <div class="spinner"></div>
+              <p>Loading messages...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Section: Connections -->
+      <div class="content-section" id="connections">
+        <div class="section-header">
+          <h1>Connections</h1>
+          <p>Manage your professional network</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <!-- Connection Tabs: Find / My Network -->
+            <div class="tabs">
+              <button
+                class="tab-btn active"
+                data-tab="find"
+                onclick="showConnectionTab('find')"
+              >
+                Find
+              </button>
+              <!-- FIX: Changed class_name to class -->
+              <button
+                class="tab-btn"
+                data-tab="requests"
+                onclick="showConnectionTab('requests')"
+              >
+                My Network
+                <span class="notification-dot" id="requests-tab-dot"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab Content: Find Users -->
+          <div id="connections-find-tab" class="tab-content active">
+            <div class="search-bar" style="margin-bottom: 20px; max-width: none">
+              <input
+                type="text"
+                id="findUserSearch"
+                placeholder="Search by name, title, or company..."
+                onkeyup="loadFindUsers('recruiter')"
+              />
+              <i class="fas fa-search"></i>
+            </div>
+            <div id="findUsersContainer">
+              <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading users...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab Content: My Network (Requests + Connections) -->
+          <div id="connections-requests-tab" class="tab-content">
+            <h2
+              style="
+                font-size: 20px;
+                font-weight: 600;
+                margin-top: 30px;
+                margin-bottom: 20px;
+              "
+            >
+              Connection Requests
+            </h2>
+            <div id="connectionRequestsContainer">
+              <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading connection requests...</p>
+              </div>
+            </div>
+
+            <h2
+              style="
+                font-size: 20px;
+                font-weight: 600;
+                margin-top: 30px;
+                margin-bottom: 20px;
+              "
+            >
+              My Connections
+            </h2>
+            <div id="myConnectionsContainer">
+              <div class="loading">
+                <div class="spinner"></div>
+                <p>Loading connections...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Post/Edit Job Modal -->
+    <div id="postJobModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="jobModalTitle">Post New Job</h2>
+          <span class="close" onclick="closePostJobModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <div class="error-message" id="postJobError"></div>
+          <form id="postJobForm" onsubmit="submitJobPost(event)">
+            <div class="form-group">
+              <label>Job Title *</label>
+              <input
+                type="text"
+                id="jobTitle"
+                required
+                placeholder="e.g., Senior Software Engineer"
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Location *</label>
+                <input
+                  type="text"
+                  id="jobLocation"
+                  required
+                  placeholder="City, Country or Remote"
+                />
+              </div>
+              <div class="form-group">
+                <label>Job Type *</label>
+                <select id="jobType" required>
+                  <option value="">Select Type</option>
+                  <option value="full-time">Full Time</option>
+                  <option value="part-time">Part Time</option>
+                  <option value="contract">Contract</option>
+                  <option value="internship">Internship</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Experience Required</label>
+                <input
+                  type="text"
+                  id="jobExperience"
+                  placeholder="e.g., 3-5 years"
+                />
+              </div>
+              <div class="form-group">
+                <label>Salary Range (Optional)</label>
+                <input
+                  type="text"
+                  id="jobSalary"
+                  placeholder="e.g., $80k - $120k"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Job Description *</label>
+              <textarea
+                id="jobDescription"
+                required
+                placeholder="Detailed job description..."
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label>Requirements (One per line)</label>
+              <textarea
+                id="jobRequirements"
+                placeholder="Enter each requirement on a new line..."
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label>Expiry Date</label>
+              <input type="date" id="jobExpiry" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%">
+              <i class="fas fa-paper-plane"></i> Post Job
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- View Application Modal -->
+    <div id="viewApplicationModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Application Details</h2>
+          <span class="close" onclick="closeApplicationModal()">&times;</span>
+        </div>
+        <div class="modal-body" id="applicationDetailBody"></div>
+      </div>
+    </div>
+
+    <!-- View Message Modal -->
+    <div id="messageModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="messageModalTitle">Message</h2>
+          <span class="close" onclick="closeMessageModal()">&times;</span>
+        </div>
+        <div class="modal-body" id="messageModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Compose Message Modal -->
+    <div id="smartComposeModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Compose Message</h2>
+          <span class="close" onclick="closeComposeModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+          <form id="composeMessageForm" onsubmit="sendMessage(event)">
+            <div class="form-group">
+              <label>To</label>
+              <input
+                type="text"
+                id="messageRecipientSearch"
+                placeholder="Search by name or email..."
+                onkeyup="searchMessageRecipients()"
+                autocomplete="off"
+              />
+              <input type="hidden" id="messageRecipient" />
+              <div
+                class="search-results-dropdown"
+                id="messageRecipientResults"
+              ></div>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="messageSubject" required />
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea id="messageContent" required></textarea>
+            </div>
+            <button
+              type="submit"
+              class="btn btn-primary"
+              style="width: 100%"
+              id="sendMessageBtn"
+            >
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- View User Profile Modal -->
+    <div id="userProfileModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>User Profile</h2>
+          <span class="close" onclick="closeUserProfileModal()">&times;</span>
+        </div>
+        <div class="modal-body" id="userProfileModalBody">
+          <div class="loading">
+            <div class="spinner"></div>
+            <p>Loading profile...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-storage-compat.js"></script>
+
+    <!-- Main Application Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
